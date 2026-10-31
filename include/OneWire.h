@@ -1,9 +1,9 @@
 #pragma once
 #include <OneWireDriver.h>
 #include <OneWireTSens.h>
-#include <CanObj/ICanStreamRaw.hpp>
+#include <CanObj/ICanStream.hpp>
 
-extern ICanStreamRaw &CanTempStream;
+extern ICanStream &CanTempStream;
 
 namespace OneWire
 {
@@ -45,12 +45,12 @@ namespace OneWire
 
 				OneWireDriver::rom_t rom = sensor[i].GetRom();
 
-				Logger.Printf("Rom: %02X:%02X:%02X:%02X:%02X:%02X:%02X:%02X, Temp: %05d°C, Valid: %d, Min: %d, Mid: %d, Max: %d", 
+				Logger.Printf("Rom: %02X:%02X:%02X:%02X:%02X:%02X:%02X:%02X, Temp: % 5d°C, Valid: %d, Min: %d, Mid: %d, Max: %d", 
 				rom.raw[0], rom.raw[1], rom.raw[2], rom.raw[3], 
 				rom.raw[4], rom.raw[5], rom.raw[6], rom.raw[7], 
-				sensor[i].GetTemp() / 100, sensor[i].IsValid(), sensors.GetMinTemp(), sensors.GetAvgTemp(), sensors.GetMaxTemp()).PrintNewLine();
+				sensor[i].GetTemp(), sensor[i].IsValid(), sensors.GetMinTemp(), sensors.GetAvgTemp(), sensors.GetMaxTemp()).PrintNewLine();
 			}
-			DEBUG_LOG_STR("", "----\n");
+			DEBUG_LOG_SIMPLE("----\n");
 		});	
 		
 		return;

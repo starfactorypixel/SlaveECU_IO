@@ -127,4 +127,4 @@ namespace CANLib
 }
 
 IBlockInfoSender &BlockInfoSender = CANLib::obj_block_info;
-ICanStreamRaw &CanTempStream = CANLib::obj_temperature;
+ICanStream &CanTempStream = CANLib::obj_temperature;
