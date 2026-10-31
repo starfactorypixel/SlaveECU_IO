@@ -40,7 +40,7 @@ namespace CANLib
 	CanInPort obj_in_6(CAN_BASE_ID+17, Analog::PORT_IN6, 100);
 	CanInPort obj_in_7(CAN_BASE_ID+18, Analog::PORT_IN7, 100);
 	CanInPort obj_in_8(CAN_BASE_ID+19, Analog::PORT_IN8, 100);
-	CanStreamObj<int8_t> obj_temperature(CAN_BASE_ID+20, OneWire::temp, sizeofarray(OneWire::temp));
+	CanStreamObj<int8_t, 16> obj_temperature(CAN_BASE_ID+20);
 	CanWS2812 obj_led_ctrl(CAN_BASE_ID+21);
 	
 	
@@ -127,3 +127,4 @@ namespace CANLib
 }
 
 IBlockInfoSender &BlockInfoSender = CANLib::obj_block_info;
+ICanStreamRaw &CanTempStream = CANLib::obj_temperature;
