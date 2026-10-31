@@ -209,7 +209,7 @@ static void MX_CAN_Init(void)
 	hcan.Init.TimeTriggeredMode = DISABLE;
 	hcan.Init.AutoBusOff = ENABLE;
 	hcan.Init.AutoWakeUp = ENABLE;
-	hcan.Init.AutoRetransmission = DISABLE;
+	hcan.Init.AutoRetransmission = ENABLE;
 	hcan.Init.ReceiveFifoLocked = ENABLE;
 	hcan.Init.TransmitFifoPriority = ENABLE;
 	if(HAL_CAN_Init(&hcan) != HAL_OK)
