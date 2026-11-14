@@ -13,7 +13,7 @@ namespace Analog
 	void OnMuxResponse(uint8_t address, uint16_t value);
 	
 	DrakePinA adc_pin({&hadc2, GPIOB, GPIO_PIN_1, ADC_CHANNEL_9}, ADC_SAMPLETIME_7CYCLES_5);
-	DividerVoltageCalc VoltCalcIn(12, 3300, 10400, 10000);
+	DividerVoltageCalc VoltCalcInput(12, 3300, 10400, 10000);
 	DividerVoltageCalc VoltCalc(12, 3300, 69000, 10000);
 
 	DrakePinD InPwrEn({GPIOB, GPIO_PIN_8}, DrakePin::Output, DrakePin::Low);

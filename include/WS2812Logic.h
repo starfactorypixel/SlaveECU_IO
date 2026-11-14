@@ -12,6 +12,7 @@
 
 #define DISPLAY_WIDTH		64		// переименовать в FRAME_ OR NOT?
 #define DISPLAY_HEIGHT		48
+#define DEBUG_FRAME_TIME
 #include <FrameBuffer.h>
 #include <FrameManager.h>
 #include <effects/FrameEffectFire.h>

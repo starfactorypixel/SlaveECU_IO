@@ -4,7 +4,7 @@
 #include <CanObj/CanBlockInfo.hpp>
 #include <CanObj/CanBlockCfg.hpp>
 #include <CanObj/CanOutPort.hpp>
-#include <CanObj/CanInPort.hpp>
+#include "CanObj/CanInfoParamFunc.hpp"
 #include <CanObj/CanStreamObj.hpp>
 #include <CanObj/CanWS2812.hpp>
 #include "CANFunc.h"
@@ -32,14 +32,24 @@ namespace CANLib
 	CanOutPort obj_out_6(CAN_BASE_ID+9, Outputs::PORT_6);
 	CanOutPort obj_out_7(CAN_BASE_ID+10, Outputs::PORT_7);
 	CanOutPort obj_out_8(CAN_BASE_ID+11, Outputs::PORT_Hi);
-	CanInPort obj_in_1(CAN_BASE_ID+12, Analog::PORT_IN1, 100);
-	CanInPort obj_in_2(CAN_BASE_ID+13, Analog::PORT_IN2, 100);
-	CanInPort obj_in_3(CAN_BASE_ID+14, Analog::PORT_IN3, 100);
-	CanInPort obj_in_4(CAN_BASE_ID+15, Analog::PORT_IN4, 100);
-	CanInPort obj_in_5(CAN_BASE_ID+16, Analog::PORT_IN5, 100);
-	CanInPort obj_in_6(CAN_BASE_ID+17, Analog::PORT_IN6, 100);
-	CanInPort obj_in_7(CAN_BASE_ID+18, Analog::PORT_IN7, 100);
-	CanInPort obj_in_8(CAN_BASE_ID+19, Analog::PORT_IN8, 100);
+
+	template <Analog::port_mux_t port> 
+	uint16_t GetPortMv()
+	{
+		uint16_t adc = Analog::GetMuxValue(port);
+		uint16_t mv = Analog::VoltCalcInput.GetmV(adc);
+		return mv;
+	}
+
+	CanInfoParamFunc<uint16_t> obj_in_1(CAN_BASE_ID+12, 125, GetPortMv<Analog::PORT_IN1>);
+	CanInfoParamFunc<uint16_t> obj_in_2(CAN_BASE_ID+13, 125, GetPortMv<Analog::PORT_IN2>);
+	CanInfoParamFunc<uint16_t> obj_in_3(CAN_BASE_ID+14, 125, GetPortMv<Analog::PORT_IN3>);
+	CanInfoParamFunc<uint16_t> obj_in_4(CAN_BASE_ID+15, 125, GetPortMv<Analog::PORT_IN4>);
+	CanInfoParamFunc<uint16_t> obj_in_5(CAN_BASE_ID+16, 125, GetPortMv<Analog::PORT_IN5>);
+	CanInfoParamFunc<uint16_t> obj_in_6(CAN_BASE_ID+17, 125, GetPortMv<Analog::PORT_IN6>);
+	CanInfoParamFunc<uint16_t> obj_in_7(CAN_BASE_ID+18, 125, GetPortMv<Analog::PORT_IN7>);
+	CanInfoParamFunc<uint16_t> obj_in_8(CAN_BASE_ID+19, 125, GetPortMv<Analog::PORT_IN8>);
+	
 	CanStreamObj<int8_t, 16> obj_temperature(CAN_BASE_ID+20);
 	CanWS2812 obj_led_ctrl(CAN_BASE_ID+21);
 	
