@@ -3,10 +3,10 @@
 #include <CANLibrary.h>
 #include <CanObj/CanBlockInfo.hpp>
 #include <CanObj/CanBlockCfg.hpp>
-#include <CanObj/CanOutPort.hpp>
-#include "CanObj/CanInfoParamFunc.hpp"
+#include "CanObj/CanOutPort.hpp"
+#include <CanObj/CanInfoParamFunc.hpp>
 #include <CanObj/CanStreamObj.hpp>
-#include <CanObj/CanWS2812.hpp>
+#include "CanObj/CanWS2812.hpp"
 #include "CANFunc.h"
 
 extern CAN_HandleTypeDef hcan;
@@ -50,7 +50,7 @@ namespace CANLib
 	CanInfoParamFunc<uint16_t> obj_in_7(CAN_BASE_ID+18, 125, GetPortMv<Analog::PORT_IN7>);
 	CanInfoParamFunc<uint16_t> obj_in_8(CAN_BASE_ID+19, 125, GetPortMv<Analog::PORT_IN8>);
 	
-	CanStreamObj<int8_t, 16> obj_temperature(CAN_BASE_ID+20);
+	CanStreamObj<int8_t, 16> obj_temperature(CAN_BASE_ID+20, OneWireTSensor::NO_VALID_TEMP8);
 	CanWS2812 obj_led_ctrl(CAN_BASE_ID+21);
 	
 	
